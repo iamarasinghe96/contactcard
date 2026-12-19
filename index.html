@@ -754,7 +754,18 @@
                 <div class="detail-content">
                     <p class="detail-label">Contact Number</p>
                     <p class="detail-value" id="displayContactNumber">+94777351292</p>
-                    <p class="detail-value" id="displayContactNumberAU" style="margin-top:2px;font-size:0.93em;opacity:0.8;"></p>
+                </div>
+            </a>
+
+            <div class="divider"></div>
+
+            <a href="tel:" class="detail-row" id="phoneLinkAU">
+                <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <div class="detail-content">
+                    <p class="detail-label">Contact Number (AU)</p>
+                    <p class="detail-value" id="displayContactNumberAU">+61484920892</p>
                 </div>
             </a>
 
@@ -1071,7 +1082,7 @@
         // Merge sheet flight data with hardcoded PERSONAL constants.
         // Non-empty sheet values override PERSONAL; empty sheet values fall back to PERSONAL.
         function buildData(flight) {
-            const base = { ...PERSONAL, ...FLIGHT_DEFAULTS };
+            const base = { ...FLIGHT_DEFAULTS, ...PERSONAL };
             Object.keys(flight).forEach(k => {
                 const v = flight[k];
                 if (v !== '' && v != null && !String(v).startsWith('#')) base[k] = v;
@@ -1285,8 +1296,7 @@
             document.getElementById('displayDepartureTime').textContent    = data.departureTime;
             document.getElementById('displayArrivalTime').textContent      = data.arrivalTime;
             document.getElementById('displayContactNumber').textContent    = data.contactNumber;
-            const auEl = document.getElementById('displayContactNumberAU');
-            if (auEl) auEl.textContent = data.contactNumberAU ? data.contactNumberAU + ' (AU)' : '';
+            document.getElementById('displayContactNumberAU').textContent = data.contactNumberAU || '';
             document.getElementById('displayEmail').textContent            = data.email;
             document.getElementById('displayDepartureAddress').textContent = data.departureAddress;
             document.getElementById('displayDepartureContact').textContent = data.departureContact || '';
@@ -1295,6 +1305,7 @@
 
             // Links
             document.getElementById('phoneLink').href              = `tel:${data.contactNumber}`;
+            document.getElementById('phoneLinkAU').href            = `tel:${(data.contactNumberAU || '').replace(/\s/g, '')}`;
             document.getElementById('emailLink').href              = `mailto:${data.email}`;
             document.getElementById('departureAddressLink').href   = `https://maps.google.com/?q=${encodeURIComponent(data.departureAddress)}`;
             document.getElementById('departureContactLink').href   = `tel:${(data.departureContact || '').replace(/[^+\d]/g, '')}`;

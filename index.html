@@ -754,6 +754,7 @@
                 <div class="detail-content">
                     <p class="detail-label">Contact Number</p>
                     <p class="detail-value" id="displayContactNumber">+94777351292</p>
+                    <p class="detail-value" id="displayContactNumberAU" style="margin-top:2px;font-size:0.93em;opacity:0.8;"></p>
                 </div>
             </a>
 
@@ -1031,6 +1032,7 @@
         const PERSONAL = {
             passengerName:      "Indika Amarasinghe",
             contactNumber:      "+94777351292",
+            contactNumberAU:    "+61484920892",
             email:              "imarasinghe96@gmail.com",
             departureAddress:   "162/1, Xavier rd, 2nd Lane, Hettigama, Ja-ela, Sri Lanka",
             departureContact:   "+94718739172 - Nuwan",
@@ -1071,7 +1073,8 @@
         function buildData(flight) {
             const base = { ...PERSONAL, ...FLIGHT_DEFAULTS };
             Object.keys(flight).forEach(k => {
-                if (flight[k] !== '' && flight[k] != null) base[k] = flight[k];
+                const v = flight[k];
+                if (v !== '' && v != null && !String(v).startsWith('#')) base[k] = v;
             });
             return base;
         }
@@ -1282,6 +1285,8 @@
             document.getElementById('displayDepartureTime').textContent    = data.departureTime;
             document.getElementById('displayArrivalTime').textContent      = data.arrivalTime;
             document.getElementById('displayContactNumber').textContent    = data.contactNumber;
+            const auEl = document.getElementById('displayContactNumberAU');
+            if (auEl) auEl.textContent = data.contactNumberAU ? data.contactNumberAU + ' (AU)' : '';
             document.getElementById('displayEmail').textContent            = data.email;
             document.getElementById('displayDepartureAddress').textContent = data.departureAddress;
             document.getElementById('displayDepartureContact').textContent = data.departureContact || '';
